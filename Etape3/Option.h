@@ -1,0 +1,33 @@
+#ifndef OPTION_H
+#define OPTION_H
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+namespace carconfig {
+	class Option
+	{
+		private:
+			string code;
+			string label;
+			float price;
+		public:
+			Option();
+			Option(string c, string l, float p);
+			Option(const Option &o);
+			~Option();
+			void setCode(string c);
+			void setLabel(string l);
+			void setPrice(float p);
+
+			string getCode() const;
+			string getLabel() const;
+			float getPrice() const;
+			void display() const;
+			//Option operator=(Option);
+			//Option operator+(const Car &c);
+			
+	};
+}
+#endif

@@ -1,10 +1,8 @@
 #include "Person.h"
-
 #include <string>
-#define DEBUG
 using namespace std;
 
-//namespace carconfig{
+namespace carconfig{
 
 	Person:: Person()
 	{
@@ -92,5 +90,5 @@ using namespace std;
 
 		return s;
 	}
-//}
+}
 

@@ -1,13 +1,12 @@
 #include "Option.h"
-#define DEBUG
-#include <cstring>
+#include <string>
 #include <limits>
 using namespace std;
 //*****************************************************************************************
 //************************  Constructeurs *************************************************
 //*****************************************************************************************
 namespace carconfig {
-Option::Option()
+Option::Option() noexcept
 {
 	#ifdef DEBUG
 		cout<< ">> Contructeur par defaut  <<" << endl;
@@ -16,20 +15,17 @@ Option::Option()
 
 	setPrice(0.0);
 }
-Option::Option(string cod, string lab, float p) //throw(OptionException)
+Option::Option(string cod, string lab, float p) noexcept
 {
 	#ifdef DEBUG
 		cout<<">> Constructeur d'initialisation <<"<<endl;
 	#endif
-	if(cod.size()!=4) throw OptionException("le code  d’une option doit comporter exatement 4 caracteres");
 	setCode(cod);
-	if(lab.size()<1) throw OptionException("l'intitule ne peut pas etre vide");
 	setLabel(lab);
-	if(p<0) throw OptionException("le prix doit etre positif");
 	setPrice(p);
 
 }
-Option::Option(const Option &o)
+Option::Option(const Option &o) noexcept
 {
 	#ifdef DEBUG
 		cout <<">> Constructeur de copie <<"<<endl;
@@ -45,10 +41,10 @@ Option::Option(const Option &o)
 //************************  Destructeurs *************************************************
 //*****************************************************************************************
 
-Option::~Option()
+Option::~Option() noexcept
 {
 	#ifdef DEBUG
-		//cout<< ">> Destructeur d'option << " << endl;
+		cout<< ">> Destructeur d'option << " << endl;
 	#endif
 	
 }
@@ -57,22 +53,20 @@ Option::~Option()
 //************************ Setters  *************************************************
 //*****************************************************************************************
 
-void Option::setCode( string c) //throw()
+void Option::setCode( string c) 
 {
-	if (code.size()!=0) throw OptionException("code deja initialiser");
+	if(c.size()!=4)	throw OptionException("le code doit comporter exatement 4 caractères");
 	code=c;
-
-	if(code.size()!=4)	throw OptionException("le code doit comporter exatement 4 caractères");
 }
 
-void Option::setLabel(string l) //throw()
+void Option::setLabel(string l) 
 {
-	if(l.size()==0) throw OptionException("l'intitule ne doit pas etre negatif");
+	if(l.size()==0) throw OptionException("l'intitule ne doit pas etre vide");
 
 	label=l;
 }
 
-void Option::setPrice(float p) //throw()
+void Option::setPrice(float p) 
 {
 
 	if(p < 0) throw OptionException("le prix ne doit pas etre negatif");
@@ -83,20 +77,20 @@ void Option::setPrice(float p) //throw()
 //************************  Getters *******************************************************
 //*****************************************************************************************
 
-string Option::getCode() const
+string Option::getCode() const noexcept 
 {
 	return code;
 }
-string Option::getLabel() const
+string Option::getLabel() const noexcept
 {
 	return label;
 }
-float Option::getPrice() const
+float Option::getPrice() const noexcept
 {
 	return price;
 }
 
-void Option::display() const
+void Option::display() const noexcept
 {
 	cout << "code : ";
 	if(code!="")
@@ -113,7 +107,7 @@ void Option::display() const
 	cout << price << endl;
 }
 
-istream& operator>>(istream& s, Option& op) //throw (OptionException)
+istream& operator>>(istream& s, Option& op) noexcept
 {
 	string code;
 	string label;
@@ -132,22 +126,19 @@ istream& operator>>(istream& s, Option& op) //throw (OptionException)
 		s >> price;
 	}while (price < 0);
 
-	if(code.size() !=4) throw OptionException("le code doit comporter exatement 4 caractères");
 	op.setCode(code);
-	if(label.size()<1) throw OptionException("Intitule d'une option ne doit pas etre vide");
 	op.setLabel(label);
-	if(price<0) throw OptionException("le prix ne doit pas etre negatif");
 	op.setPrice(price);
 	return s;
 }
-ostream& operator<<(ostream& s, const Option& op)
+ostream& operator<<(ostream& s, const Option& op) noexcept
 {
-	s << op.getCode()<<endl << op.getLabel() << endl << op.getPrice() << endl;
+	s << "Code: " << op.getCode()<<endl << "Label :"<<op.getLabel() << endl << "Prix : "<< op.getPrice() << endl;
 
 	return s;
 }
 
-Option Option::operator--(int ) //throw (OptionException)
+Option Option::operator--(int ) 
 {
 	Option temp(*this);
 	if(this->price <50) throw OptionException("le prix ne peut pas etre negatif");
@@ -155,7 +146,7 @@ Option Option::operator--(int ) //throw (OptionException)
 
 	return temp;
 }
-Option& Option::operator--() //throw(OptionException)
+Option& Option::operator--() 
 {
 	if(this->price <50) throw OptionException("le prix ne peut pas etre negatif");
 	this->price-=50;

@@ -1,5 +1,6 @@
 #include <iostream>
 using namespace std;
+#include "Model.h"
 // #include "Model.h"
 
 // Quelques conseils avant de commencer...
@@ -13,6 +14,66 @@ using namespace std;
 // * Une fois que tout le programme compile et fonctionne correctement, creez le .h contenant la declaration
 //   de la classe, le .cpp contenant la definition des methodes, et ensuite le makefile permettant de compiler
 //   le tout grace a la commande make 
+
+/*enum Engine{Petrol, Diesel, Electric, Hybrid};
+class Model
+{
+  private:
+
+    char * name;       //methode get= pour recuperer le donnee de la variable et set 
+    int power;
+    Engine engine;      //c'est de variable membre
+    float basePrice;
+
+  public:
+    Model();  //constructeur
+    ~Model(); //destructeur    
+
+  void display() const;   //const derriere le parenthése signifie que la fonction display ne modifie pas le valeur de la variable 
+                          //display est une methode de l'object Model
+};
+*/
+/*
+Model:: Model()   //definir la methode Model //:: (defintion rapporter)on va chercher dans la variable ou methode et on prend c'est qui est apres le 4 point
+{
+  cout << ">>> Model :  constructeur par defaut<<<"<< endl;
+  name = NULL;
+  power =0;
+  engine = Engine::Petrol;
+  basePrice =0.0;
+}
+Model::~Model()  
+{
+  cout << ">>> Model :  Destructeur <<<"<< endl;
+  if (name) delete[] name;  //[]parce que name contient des champs correspond à un tableau
+}
+void Model::display() const
+{
+  cout << "Model :";
+  if(name)
+    cout << name;
+  else
+    cout <<"pas de nom" ;
+  cout << "(" << power << " Ch, ";
+  switch(engine)
+  {
+  case Engine::Petrol : cout << "Essence, ";
+    break;
+  case Engine::Diesel : cout << "Diesel, ";
+    break;
+  case Engine::Electric : cout << "Electric, ";
+    break;
+  case Engine::Hybrid : cout << "Hybrid, ";
+    break;
+  }
+  cout <<basePrice << " euros)" <<endl;
+}*/
+
+
+
+
+
+
 
 int main()
 {
@@ -36,11 +97,14 @@ int main()
     cout << "Prix de base = " << model.getBasePrice() << " euros" << endl;
   }
 
+  //quand on ferme les accolade le destructeur est appeler
+
   cout << endl << "(3) ***** Test du constructeur d'initialisation *************************" << endl;
   {
     Model model("308 Allure 1.6 Hybrid 5P",150,Engine::Hybrid,38650.0f);
     model.display();
   }
+
 
   cout << endl << "(4) ***** Test du constructeur de copie *********************************" << endl;
   {
@@ -57,7 +121,7 @@ int main()
     cout << "model1 (APRES) :" << endl;
     model1.display();
   }
-
+/*
   cout << endl << "(5) ***** Test d'allocation dynamique (constructeur par defaut) *********" << endl;
   {
     Model *p = new Model();
@@ -84,5 +148,5 @@ int main()
     model1.display();
   }
 
-  return 0;
+  return 0;*/
 }

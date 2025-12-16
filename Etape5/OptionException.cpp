@@ -1,7 +1,6 @@
 #include "OptionException.h"
 #include <string>
 #include <iostream>
-#define DEBUG
 using namespace std;
 
 namespace carconfig {

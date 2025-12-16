@@ -157,7 +157,8 @@ void Essai2()
       cin.ignore();
       if (ch>=1 && ch<=6) c1.addOption(opts[ch-1]);  // !!!
     } while (ch != 0);
-    cout << endl;
+      cout << endl;
+    
 
     cout << "----- 2.3 La voiture apres l'ajout des options ----------------------------------" << endl;
     cout << c1 << endl;
@@ -229,12 +230,17 @@ void Essai4()
     cout << e1 << endl;
     cout << "Encodez son mot de passe : ";
     string mdp;
+    cin.ignore();
     getline(cin,mdp);
     e1.setPassword(mdp);
     cout << "Affichage du mot de passe :" << endl;
     cout << "Mot de passe = " << e1.getPassword() << endl;
   }
-  catch(Exception e)
+  catch(OptionException e)
+  {
+    cout<< "Erreur: "<< e.getMessage() << endl;
+  }
+  catch(PasswordException e)
   {
     cout<< "Erreur: "<< e.getMessage() << endl;
   }

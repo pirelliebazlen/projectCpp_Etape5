@@ -1,6 +1,6 @@
 .SILENT:
 
-COMP = g++ -Wall -std=c++17 -DDEBUG
+COMP = g++ -Wall -std=c++17   #-DDEBUG
 all:	Test5
 
 Test5:	Test5.cpp Car.o Model.o Employee.o Option.o Exception.o OptionException.o PasswordException.o Person.o Actor.o

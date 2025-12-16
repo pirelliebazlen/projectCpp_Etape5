@@ -4,7 +4,7 @@
 #include <iostream>
 using namespace std;
 
-//namespace carconfig{
+namespace carconfig{
 
 	class Person{
 
@@ -29,5 +29,5 @@ using namespace std;
 		    Person& operator=(const Person& per);
 
 	};
-//}
+}
 #endif

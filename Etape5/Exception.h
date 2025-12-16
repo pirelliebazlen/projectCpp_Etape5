@@ -10,6 +10,7 @@ namespace carconfig{
 			public:
 
 				Exception(const string mess);
+				~Exception();
 				void setMessage(const string mess);
 				string getMessage() const;
 

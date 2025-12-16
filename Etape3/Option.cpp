@@ -1,6 +1,6 @@
 #include "Option.h"
-#define DEBUG
 #include <cstring>
+#include <limits>
 
 //*****************************************************************************************
 //************************  Constructeurs *************************************************
@@ -11,42 +11,31 @@ Option::Option()
 	#ifdef DEBUG
 		cout<< ">> Contructeur par defaut  <<" << endl;
 	#endif
-	//setCode("code");
-	
-	//setLabel("label");
+
+	setCode("");
+	setLabel("");
 	setPrice(0.0);
 }
-Option::Option(string cod, string lab, float p)
+Option::Option(string c, string l, float p)
 {
 	#ifdef DEBUG
 		cout<<">> Constructeur d'initialisation <<"<<endl;
 	#endif
 
-	setCode(cod);
-	setLabel(lab);
+	setCode(c);
+	setLabel(l);
 	setPrice(p);
-
-	/*
-	code=cod;
-	label=lab;
-	price=p;*/
 
 }
 Option::Option(const Option &o)
 {
 	#ifdef DEBUG
-	cout <<">> Constructeur de copie <<"<<endl;
+		cout <<">> Constructeur de copie <<"<<endl;
 	#endif
 
 	setCode(o.getCode());
 	setLabel(o.getLabel());
 	setPrice(o.getPrice());
-
-	/*
-	code= o.code;
-	label=o.label;
-	price=o.price;
-	*/
 
 }
 
@@ -59,6 +48,7 @@ Option::~Option()
 	#ifdef DEBUG
 		cout<< ">> Destructeur d'option << " << endl;
 	#endif
+	
 }
 
 //*****************************************************************************************
@@ -67,45 +57,17 @@ Option::~Option()
 
 void Option::setCode( string c)
 {
-	if(c=="") return;
-
-	if(code==c) return;
-
-	if(code.size()!=0)
-	{
-		code.clear();
-	
-		code=c;
-	}
-	else
-	{
-		code=c;
-
-	}
+	code=c;
 }
 
 void Option::setLabel(string l)
 {
-	if(l== "") return;
-
-	if(label==l) return;
-
-	if(label.size()!=0)
-	{
-		label.clear();
-		label=l;
-	}
-	else
-	{
-		label=l;
-	}
-
-	
-
+	label=l;
 }
 
 void Option::setPrice(float p)
 {
+	if(p < 0.0) return;
 	price = p;
 }
 
@@ -128,21 +90,64 @@ float Option::getPrice() const
 
 void Option::display() const
 {
-	cout << "code : ";
+	
 	if(code!="")
-		cout << code << endl;
+		cout << "Code : " << code << endl;
 	else
 		cout << "pas de code"<< endl;
 
-	cout << "label : ";
+	
 	if(label!="")
-		cout << label << endl;
+		cout << "Label : " << label << endl;
 	else
 		cout << "pas de label"<< endl;
-	cout << "prix :";
-	cout << price << endl;
+	
+	cout << "Prix : " << price << endl;
 }
 
+istream& operator>>(istream& s, Option& op)
+{
+	string code;
+	string label;
+	float price;
 
 
+	
+	cout << "entrez le code: ";
+	getline(s, code, '\n');
+	cout << "entrez le label: ";
+	getline(s, label, '\n');
+	
+	do
+	{
+		cout<<"entrez le prix: " ;
+		s >> price;
+	}while (price < 0);
+
+	op.setCode(code);
+	op.setLabel(label);
+	op.setPrice(price);
+	return s;
+}
+ostream& operator<<(ostream& s, const Option& op)
+{
+	s << "Code : " << op.getCode()<<endl << "Label : " << op.getLabel() << endl << "Prix : " << op.getPrice() << endl;
+
+	return s;
+}
+
+Option Option::operator--(int)
+{
+	Option temp(*this);
+
+	this->price -= 50;
+
+	return temp;
+}
+Option& Option::operator--()
+{
+	this->price-=50;
+
+	return *this;
+}
 }

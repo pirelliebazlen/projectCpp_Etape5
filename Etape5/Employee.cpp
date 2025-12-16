@@ -1,6 +1,5 @@
 #include "Employee.h"
 #include <string>
-#define DEBUG
 #include <iostream>
 #include <sstream>
 #include <cctype>
@@ -15,21 +14,23 @@ namespace carconfig{
 	/******************************Constructeur par defaut*******************************/
 	/************************************************************************************/
 
-	Employee:: Employee() : Actor()
+	Employee:: Employee() : Actor() 
 	{
 		#ifdef DEBUG
 			cout<<">> Employee: constructeur par defaut<<"<< endl;
 		#endif
+		password =nullptr;
 	}
 	/************************************************************************************/
 	/******************************Constructeur d'unitialisation*************************/
 	/************************************************************************************/
 
-	Employee:: Employee(string lname, string fname, int id, const string log, const string rol) : Actor(id, lname, fname)
+	Employee:: Employee(string lname, string fname, int id, const string log, const string rol) : Actor(id, lname, fname) 
 	{
 		#ifdef DEBUG
 			cout<<">> Employee : Constructeur d'initialisation<<"<< endl;
 		#endif
+		password =nullptr;
 		setLogin(log);
 		setRole(rol);
 
@@ -38,11 +39,12 @@ namespace carconfig{
 	/******************************Constructeur de copie*********************************/
 	/************************************************************************************/
 
-	Employee:: Employee(const Employee& employe) : Actor(employe)
+	Employee:: Employee(const Employee& employe) : Actor(employe) 
 	{
 		#ifdef DEBUG
 			cout<<">> Employee: constructeur de copie<<"<< endl;
 		#endif
+		password =nullptr;
 		setLogin(employe.getLogin());
 		setPassword(employe.getPassword());
 
@@ -51,9 +53,9 @@ namespace carconfig{
 	/******************************Destructeur*******************************************/
 	/************************************************************************************/
 
-	Employee:: ~Employee()
+	Employee:: ~Employee() noexcept
 	{
-		#ifdef
+		#ifdef DEBUG
 			cout<<"Destructeur Employee" << endl;
 		#endif
 		if(password != nullptr)
@@ -67,19 +69,20 @@ namespace carconfig{
 	/************************************************************************************/
 	/******************************Setteur***********************************************/
 	/************************************************************************************/
-	void Employee:: setLogin(const string log) 
+	void Employee:: setLogin(const string log) noexcept
 	{
 		login = log;
 	}
-	void Employee:: setPassword(const string mdp) //throw (PasswordException)
+	void Employee:: setPassword(const string mdp) 
 	{
 		if(mdp.size() < 6) throw PasswordException("INVALID_LENGTH", 1);
-
+		if(password==nullptr) throw PasswordException("NO_PASSWORD", 4);
 		if(nePasUneLettre(mdp)==true) throw PasswordException("ALPHA_MISSING", 2);
 		if(nePasUnchiffre(mdp)==true) throw PasswordException("DIGIT_MISSING", 3);
+
 		password = new string(mdp);
 	}
-	void Employee:: setRole( const string rol)
+	void Employee:: setRole( const string rol) noexcept
 	{
 		role = rol;
 	}
@@ -88,16 +91,15 @@ namespace carconfig{
 	/******************************Getteur***********************************************/
 	/************************************************************************************/
 
-	string Employee:: getLogin() const
+	string Employee:: getLogin() const noexcept
 	{
 		return login;
 	}
-	string Employee:: getPassword() const //throw(PasswordException)
+	string Employee:: getPassword() const noexcept
 	{
-		if(password==nullptr) throw PasswordException("NO_PASSWORD", 4);
 		return *password;
 	}
-	string Employee:: getRole() const
+	string Employee:: getRole() const noexcept
 	{
 		return role;
 	}
@@ -105,9 +107,10 @@ namespace carconfig{
 	/*******************************************************************/
 
 
-	void Employee:: resetPassword()
+	void Employee:: resetPassword() noexcept
 	{
-		password = nullptr;
+		if(password != nullptr)
+			password = nullptr;
 	}
 	void Employee:: display() const
 	{
@@ -124,7 +127,7 @@ namespace carconfig{
 		cout<<"Role : "<< role<< endl;
 	}
 	
-	string Employee:: toString() const
+	string Employee:: toString() const 
 	{
 		ostringstream s;
 		string rol;
@@ -142,7 +145,7 @@ namespace carconfig{
 
 		return s.str();
 	}
-	string Employee:: tuple() const
+	string Employee:: tuple() const 
 	{
 		ostringstream s;
 			
@@ -150,7 +153,7 @@ namespace carconfig{
 
 		return s.str();
 	}
-	Employee& Employee:: operator=(const Employee& employe)
+	Employee& Employee:: operator=(const Employee& employe) noexcept
 	{
 		setLastName(employe.getLastName());
 		setFirstName(employe.getFirstName());
@@ -163,7 +166,7 @@ namespace carconfig{
 		
 		return (*this);
 	}
-	ostream& operator<<(ostream& s, const Employee& employe)
+	ostream& operator<<(ostream& s, const Employee& employe) noexcept
 	{
 		s<<"Nom : " <<employe.getLastName()<<endl;
 		s<< "PreNom: "<< employe.getFirstName()<< endl;
@@ -180,19 +183,22 @@ namespace carconfig{
 		s << "role: "<<employe.getRole()<< endl;
 		return s;
 	}
-	bool Employee::nePasUneLettre(const string chaine)
+	bool Employee::nePasUneLettre(const string chaine) noexcept
 	{
+
 		for(char c: chaine)
 		{
 			if(isalpha(static_cast<unsigned char>(c)))
 			{
 				return false;
 			}
-			return true;
+			
 
 		}
+		
+		return true;
 	}
-	bool Employee:: nePasUnchiffre(const string chaine)
+	bool Employee:: nePasUnchiffre(const string chaine) noexcept
 	{
 		for(char c: chaine)
 		{
@@ -200,9 +206,9 @@ namespace carconfig{
 			{
 				return false;
 			}
-			return true;
 
 		}
+		return true;
 	}
 
 

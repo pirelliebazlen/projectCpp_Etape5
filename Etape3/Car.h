@@ -8,19 +8,23 @@ using namespace std;
 
 namespace carconfig {
 	class Car{
+
+		friend Car operator+(const Option &op, const Car &c);
+		friend ostream& operator<<(ostream &s, const Car& c);
 		private:
 			string name;
 			Model model;
 			Option *options[5];
-
+			int verification(const Car& c);
 
 		public:
 			Car ();
 			Car(string n, Model m);
 			Car(const Car &c);
 			~Car();
+
 			void setName(string n);
-			void setModel(const Model m);
+			void setModel(Model m);
 			string getName() const;
 			Model getModel() const;
 			
@@ -34,8 +38,12 @@ namespace carconfig {
 			Car operator+(const Option& op);
 			Car operator-(const Option& op);
 			Car operator-(string option);
-			//Option operator+(const Car &c);
+			int operator<(const Car& c);
+			int operator>(const Car& c);
+			int operator==(const Car& c);
+			Option* operator[](int i);
 
+		
 
 	};
 }

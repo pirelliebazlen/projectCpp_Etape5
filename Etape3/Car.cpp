@@ -1,8 +1,5 @@
 #include "Car.h"
-#include "Model.h"
-#include "Option.h"
 #include <cstring>
-#define DEBUG
 using namespace std;
 
 namespace carconfig {
@@ -11,10 +8,12 @@ Car::Car()
 	#ifdef DEBUG
 		cout<<">> Car : constructeur par defaut<<"<< endl;
 	#endif
-	name="";
+
+	setName("");
+
 	for(int i=0; i < 5; i++)
 	{
-		Car::options[i]= nullptr;
+		options[i]= nullptr;
 	}
 
 }
@@ -29,7 +28,7 @@ Car:: Car(string n, Model m)
 
 	for(int i=0; i < 5; i++)
 	{
-		Car::options[i]= nullptr;
+		options[i]= nullptr;
 	}
 	
 
@@ -40,6 +39,7 @@ Car:: Car(const Car &c)
 	#ifdef DEBUG
 		cout<<">> Car : constructeur de copie<<"<< endl;
 	#endif
+
 	setName(c.getName());
 
 	setModel(c.getModel());
@@ -87,11 +87,10 @@ Car:: ~Car()
 void Car::setName(string n)
 {
 	name=n;
-
 	
 }
 
-void Car::setModel(const Model m)
+void Car::setModel(Model m)
 {
 	
 	model.setName(m.getName());
@@ -116,15 +115,15 @@ Model Car::getModel() const
 
 void Car::display() const
 {
-	cout<<"Nom : ";
+	
 	if(name.size()!=0) 
-		cout << name << endl;
+		cout << "Nom : " << name << endl;
 	else
 		cout << "pas de nom" << endl;
 
 	model.display();
 
-	cout<< "Option:";
+	cout<< "Option : ";
 
 	int i=0;
 
@@ -132,7 +131,7 @@ void Car::display() const
 	{
 		if(options[i]!=nullptr)
 		{
-			cout<< "display :" << i<< endl;
+
 			options[i]->display();
 		}
 		i++;
@@ -148,7 +147,7 @@ void Car::addOption(const Option &option)
 	{
 		if(options[i]==nullptr){
 			options[i] = new Option(option);
-				verif=1;
+			verif=1;
 		}
 		i++;
 	}
@@ -201,11 +200,18 @@ float Car::getPrice()
 }
 Car& Car::operator=(const Car& c)
 {
+
+	for(int i=0; i<5; i++){
+		delete options[i];
+		options[i]=nullptr;
+	}
+
 	setName(c.getName());
 	setModel(c.getModel());
 
-	for(int i; i < 5; i++)
+	for(int i=0; i < 5; i++)
 	{
+	
 		if(c.options[i]!=nullptr)
 		{
 			options[i]= new Option(*(c.options[i]));
@@ -215,44 +221,105 @@ Car& Car::operator=(const Car& c)
 			options[i]= nullptr;
 		}
 	}
+
 	return (*this);
 }
 
 Car Car::operator+(const Option &option)
 {
-	
-	addOption(option);
-	return (*this);
+	Car newObject(*this); 
 
+	newObject.addOption(option);
+
+	return newObject;
 }
+
+
 Car Car::operator-(string option)
 {
-	
-	removeOption(option);
-	return (*this);
+	Car newCar(*this);
 
+	newCar.removeOption(option);
+	return newCar;
 }
+
 Car Car::operator-(const Option& op)
 {
-	for(int i=0; i < 5; i++)
-	{
-		if(options[i]->getCode() == op.getCode())
-		{
-			options[i]= nullptr;
-			i=5;
-		}
+	Car newCar(*this);
+	newCar.removeOption(op.getCode());
 
-	}
-	return (*this);
+	return newCar;
 }
 
-/*Option Car::operator+(const Car& c)
+Car operator+(const Option &op ,const Car &c)
 {
-	addOption(this->options);
+	Car newObject(c);
 
-	return (*this);
+	newObject.addOption(op);
+
+	return newObject;
 }
-*/
+
+int Car::operator<(const Car& c)
+{
+	
+	return verification(c)==-1;
+
+}
+int Car::operator>(const Car& c)
+{
+	
+	return verification(c)==1;
+
+}
+int Car::operator==(const Car& c)
+{
+	
+	return verification(c)==0;
+
+}
+
+int Car::verification(const Car& c)
+{
+	Car newObjt(*this);
+	Car newObjt1(c);
+	if(newObjt.getPrice()< newObjt1.getPrice()) return -1;
+	if(newObjt.getPrice()> newObjt1.getPrice()) return 1;
+	if(newObjt.getPrice()== newObjt1.getPrice()) return 0;
+	return 2;
+}
+
+ostream& operator<<(ostream &s, const Car& c)
+{
+	s << c.getName() << endl << c.getModel() << endl;
+
+	for(int i=0; i <5;i++)
+	{
+		if(c.options[i]!= nullptr)
+		{
+			s << c.options[i]->getCode() << endl;
+			s << c.options[i]->getLabel() << endl;
+			s << c.options[i]->getPrice() <<endl;
+		}
+		
+	}
+
+	return s;
+}
+
+Option* Car::operator[](int i)
+{
+	switch(i)
+	{
+		case 0: return options[0];
+		case 1: return options[1];
+		case 2: return options[2];
+		case 3: return options[3];
+		case 4: return options[4];
+		default: return nullptr;
+	}
+}
+
 
 }//carconfig
 

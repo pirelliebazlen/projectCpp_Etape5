@@ -5,7 +5,7 @@
 using namespace std;
 #include "Person.h"
 
-//namespace carconfig {
+namespace carconfig {
 
 	class Actor : public Person
 	{
@@ -25,5 +25,5 @@ using namespace std;
 			virtual string tuple() const =0;
 			virtual string toString() const=0;
 	};
-//}
+}
 #endif

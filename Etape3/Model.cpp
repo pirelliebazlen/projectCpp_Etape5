@@ -1,6 +1,6 @@
 #include "Model.h"
 #include <cstring> 
-#define DEBUG
+#include <limits>
 using namespace std;
 
 namespace carconfig {
@@ -8,7 +8,7 @@ namespace carconfig {
 Model::Model()
 {
   #ifdef DEBUG
-    std::cout << "On est dans le constructeur par défaut (Model)" << std::endl;
+      cout << "On est dans le constructeur par défaut (Model)" << std::endl;
   #endif
   name=NULL;
   setName("Nom");
@@ -20,8 +20,9 @@ Model::Model()
 Model::Model(const  char*n, int p, Engine e, float bp)
 {
   #ifdef DEBUG
-    std::cout << "On est dans le constructeur d'initialisation (Model)" << std::endl;
+      cout << "On est dans le constructeur d'initialisation (Model)" << std::endl;
   #endif
+
   name=NULL;
   setName(n);
   setPower(p);
@@ -32,12 +33,12 @@ Model::Model(const  char*n, int p, Engine e, float bp)
 
 Model::Model(const Model &m){
 
-    #ifdef DEBUG
-      std::cout << ">>> On est dans le constructeur de copie (Model)" << std::endl;
-    #endif
-    name=NULL;
 
-    
+    #ifdef DEBUG
+        cout << ">>> On est dans le constructeur de copie (Model)" << std::endl;
+    #endif
+
+    name=NULL;
     setName(m.getName());
     setPower(m.getPower());
     setEngine(m.getEngine());
@@ -50,11 +51,9 @@ Model::Model(const Model &m){
 Model::~Model()
 {
     #ifdef DEBUG
-      std::cout << "On est dans le destructeur (Model)" << std::endl;
+        cout << "On est dans le destructeur (Model)" << std::endl;
     #endif
-    
-    //std::cout << "On est dans le destructeur (Model)" << &name << std::endl;    //pour afficher le pointeur de model
-    if(name !=NULL) delete name;
+    if(name !=NULL) delete[] name;
 }
 
 
@@ -69,15 +68,10 @@ void Model::setName(const char *n){
   if (name!=NULL)
   {
     delete [] name; 
+  }
     name=new char[strlen(n)+1];
     strcpy(name, n);
-  }
-  else
-  {
-    name=new char[strlen(n)+1];
-    //cout<< &name<<endl;
-    strcpy(name, n);
-  }
+  
   
 }
 
@@ -145,6 +139,50 @@ void Model::display() const
   }
 
   std::cout << basePrice << " euro)" << std::endl;
+
+}
+
+istream& operator >>(istream& s, Model& m )
+{
+  char name[100];
+  int power;
+  int eng;
+  float baseP;
+
+  cout<<"Entrez le nom : ";
+  s.getline(name, 100);
+  cout << "Entrez la puissance : ";
+  s >> power;
+  cout << "Entrez le choix du type de moteur (0=Essence, 1=Diesel, 2=Electric, 3=Hybride) : "; 
+  s >> eng;
+  cout << "Enetrez le prix : ";
+  s >> baseP;
+
+  m.setName(name);
+  m.setPower(power);
+  m.setEngine((Engine) eng);
+  m.setBasePrice(baseP); 
+
+  return s;
+
+}
+
+ostream& operator<<(ostream& s, const Model& m)
+{
+  s << "Model: ";
+  s << "Nom : " << m.getName() << endl << "Puissance :" << m.getPower() << endl;
+
+  s << "Engin :   ";
+  switch(m.getEngine())
+  {
+    case Engine::Petrol: s<< "Essence " << endl; break;
+    case Engine::Diesel: s << "Diesel " << endl; break;
+    case Engine:: Electric: s <<"Electrique "<< endl; break;
+    case Engine::Hybrid: s << "Hybride: " << endl; break;
+  }
+  s << "Prix : " << m.getBasePrice() <<endl;
+  
+  return s;
 
 }
 

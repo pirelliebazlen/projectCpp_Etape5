@@ -8,6 +8,8 @@ using namespace std;
 namespace carconfig {
 	class Option
 	{
+		friend istream& operator>>(istream& s, Option& op);
+		friend ostream& operator<<(ostream& s, const Option& op);
 		private:
 			string code;
 			string label;
@@ -25,8 +27,9 @@ namespace carconfig {
 			string getLabel() const;
 			float getPrice() const;
 			void display() const;
-			//Option operator=(Option);
-			//Option operator+(const Car &c);
+
+			Option operator--(int); // poste incrementation
+			Option& operator--();
 			
 	};
 }

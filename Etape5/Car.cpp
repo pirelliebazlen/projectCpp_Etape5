@@ -1,10 +1,9 @@
 #include "Car.h"
 #include <string>
-#define DEBUG
 using namespace std;
 
 namespace carconfig {
-Car::Car()
+Car::Car() noexcept
 {
 	#ifdef DEBUG
 		cout<<">> Car : constructeur par defaut<<"<< endl;
@@ -17,7 +16,7 @@ Car::Car()
 
 }
 
-Car:: Car(string n, Model m)
+Car:: Car(string n, Model m) noexcept
 {
 	#ifdef DEBUG
 		cout<< ">> Car : constructeur d'initialisation <<"<< endl;
@@ -33,7 +32,7 @@ Car:: Car(string n, Model m)
 
 }
 
-Car:: Car(const Car &c)
+Car:: Car(const Car &c) noexcept
 {
 	#ifdef DEBUG
 		cout<<">> Car : constructeur de copie<<"<< endl;
@@ -62,7 +61,7 @@ Car:: Car(const Car &c)
 //******************** Destructeurs ***************************************
 //**************************************************************************
 
-Car:: ~Car()
+Car:: ~Car() noexcept
 {
 	#ifdef DEBUG
 		cout<<">> Car destructeur <<" <<endl;
@@ -82,13 +81,13 @@ Car:: ~Car()
 //******************* Setters******************************************
 //*********************************************************************
  
-void Car::setName(string n)
+void Car::setName(string n) noexcept
 {
 	name=n;
 	
 }
 
-void Car::setModel(const Model m)
+void Car::setModel(const Model m) noexcept
 {
 	
 	model.setName(m.getName());
@@ -101,17 +100,17 @@ void Car::setModel(const Model m)
 //******************* Getters*****************************************
 //********************************************************************
 
-string Car::getName() const
+string Car::getName() const noexcept
 {
 	return name;
 }
-Model Car::getModel() const
+Model Car::getModel() const noexcept
 {
 	return model;
 }
 
 
-void Car::display() const
+void Car::display() const noexcept
 {
 	cout<<"Nom : ";
 	if(name.size()!=0) 
@@ -137,28 +136,34 @@ void Car::display() const
 	
 }
 
-void Car::addOption(const Option &opt) //throw (OptionException)
+void Car::addOption(const Option &opt) 
 {
-	int i=0, verif=0, cmpt =0;
+	int i=0, verif=0; //cmpt =1;
 
 	while(i < 5 && verif==0)
 	{
+	
 		if(options[i]==nullptr){
 			options[i] = new Option(opt);
 			verif=1;
+			
 		}
 		else
 		{
 			if(options[i]->getCode()==opt.getCode()) throw OptionException("option que vous avez rajouter existe deja");
-			cmpt+=1;
 		}
+		
 		i++;
+		
+	
 	}
-	if(cmpt ==5) throw OptionException("plus de place disponible pour ajouter une option");
+
+	if(i ==5 && verif==0) throw OptionException("plus de place disponible pour ajouter une option");
+	
 		
 	
 }
-void Car::removeOption(string code) //throw (OptionException)
+void Car::removeOption(string code) 
 {
 	int i=0, verif=0;
 	while(i < 5 && verif==0)
@@ -182,7 +187,7 @@ void Car::removeOption(string code) //throw (OptionException)
 
 }
 
-float Car::getPrice()
+float Car::getPrice() noexcept
 {
 	float prix;
 	int OpPrice;
@@ -201,7 +206,7 @@ float Car::getPrice()
 	
 	return prix;
 }
-Car& Car::operator=(const Car& c)
+Car& Car::operator=(const Car& c) noexcept
 {
 
 
@@ -223,7 +228,7 @@ Car& Car::operator=(const Car& c)
 	return (*this);
 }
 
-Car Car::operator+(const Option &option)
+Car Car::operator+(const Option &option) noexcept
 {
 	Car newObject(*this); 
 
@@ -233,13 +238,13 @@ Car Car::operator+(const Option &option)
 }
 
 
-Car Car::operator-(string option)
+Car Car::operator-(string option) noexcept
 {
 	removeOption(option);
 	return (*this);
 }
 
-Car Car::operator-(const Option& op)
+Car Car::operator-(const Option& op) noexcept
 {
 	Car newCar(*this);
 	newCar.removeOption(op.getCode());
@@ -247,7 +252,7 @@ Car Car::operator-(const Option& op)
 	return newCar;
 }
 
-Car operator+(const Option &op ,const Car &c)
+Car operator+(const Option &op ,const Car &c) noexcept
 {
 	Car newObject(c);
 
@@ -256,36 +261,36 @@ Car operator+(const Option &op ,const Car &c)
 	return newObject;
 }
 
-int Car::operator<(const Car& c)
+int Car::operator<(const Car& c) noexcept
 {
 	
-	return verification(c)==-1;
+	return verificationPrice(c)==-1;
 
 }
-int Car::operator>(const Car& c)
+int Car::operator>(const Car& c) noexcept
 {
 	
-	return verification(c)==1;
+	return verificationPrice(c)==1;
 
 }
-int Car::operator==(const Car& c)
+int Car::operator==(const Car& c) noexcept
 {
 	
-	return verification(c)==0;
+	return verificationPrice(c)==0;
 
 }
 
-int Car::verification(const Car& c)
+int Car::verificationPrice(const Car& c) noexcept
 {
 	Car newObjt(*this);
-	Car newObjt1(c);
-	if(newObjt.getPrice()< newObjt1.getPrice()) return -1;
-	if(newObjt.getPrice()> newObjt1.getPrice()) return 1;
-	if(newObjt.getPrice()== newObjt1.getPrice()) return 0;
+	Car copieC(c);
+	if(newObjt.getPrice()< copieC.getPrice()) return -1;
+	if(newObjt.getPrice()> copieC.getPrice()) return 1;
+	if(newObjt.getPrice()== copieC.getPrice()) return 0;
 	return 2;
 }
 
-ostream& operator<<(ostream &s, const Car& c)
+ostream& operator<<(ostream &s, const Car& c) noexcept
 {
 	s << c.getName() << endl << c.getModel() << endl;
 
@@ -303,7 +308,7 @@ ostream& operator<<(ostream &s, const Car& c)
 	return s;
 }
 
-Option* Car::operator[](int i)
+Option* Car::operator[](int i) noexcept
 {
 	switch(i)
 	{

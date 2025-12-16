@@ -1,8 +1,7 @@
 #include "Actor.h"
 #include <string>
-#define DEBUG
 using namespace std;
-//namespace carconfig{
+namespace carconfig{
 	
 	/********************************************************************/
 	/****************************Constructeur par defaut*****************/
@@ -67,4 +66,4 @@ using namespace std;
 
 		return (*this);
 	}
-//}
+}
